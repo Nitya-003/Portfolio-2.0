@@ -1,0 +1,254 @@
+/* Keyframes and prefers-reduced-motion safeguards for illustrations & micro-interactions */
+
+@keyframes illuBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95%,
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes illuWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes illuHeadTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes illuPageTurn {
+  0%,
+  100% {
+    transform: rotate(0deg) skewY(0deg);
+  }
+  50% {
+    transform: rotate(-7deg) skewY(-4deg);
+  }
+}
+
+@keyframes illuSteamRise {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.9;
+  }
+}
+
+.illu-blink {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: illuBlink 5.2s ease-in-out infinite;
+}
+
+.illu-wave {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: illuWave 2.4s ease-in-out infinite;
+}
+
+.illu-head-tilt {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: illuHeadTilt 6.5s ease-in-out infinite;
+}
+
+.illu-page-turn {
+  transform-box: fill-box;
+  transform-origin: 15% 85%;
+  animation: illuPageTurn 3.4s ease-in-out infinite;
+}
+
+.illu-steam {
+  animation: illuSteamRise 3s ease-in-out infinite;
+}
+
+.skill-art-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.skill-art-hover:hover,
+.skill-art-hover:focus-within {
+  transform: translateY(-4px) rotate(-1.5deg);
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 48s linear infinite;
+}
+
+.ticker-paused .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes trainChug {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes cloudDrift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes flowerSway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.train-chug {
+  animation: trainChug 0.85s ease-in-out infinite;
+}
+
+.cloud-drift {
+  animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.cloud-drift-slow {
+  animation: cloudDrift 22s ease-in-out infinite reverse;
+}
+
+.flower-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flowerSway 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illu-blink,
+  .illu-wave,
+  .illu-head-tilt,
+  .illu-page-turn,
+  .illu-steam,
+  .ticker-track,
+  .train-chug,
+  .cloud-drift,
+  .cloud-drift-slow,
+  .flower-sway,
+  .ambient-drift,
+  .butterfly-wings {
+    animation: none !important;
+  }
+
+  .skill-art-hover,
+  .skill-art-hover:hover,
+  .skill-art-hover:focus-within {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Global pause state when tab is hidden or "Pause animations" is toggled */
+[data-motion='paused'] .illu-blink,
+[data-motion='paused'] .illu-wave,
+[data-motion='paused'] .illu-head-tilt,
+[data-motion='paused'] .illu-page-turn,
+[data-motion='paused'] .illu-steam,
+[data-motion='paused'] .ticker-track,
+[data-motion='paused'] .train-chug,
+[data-motion='paused'] .cloud-drift,
+[data-motion='paused'] .cloud-drift-slow,
+[data-motion='paused'] .flower-sway,
+[data-motion='paused'] .ambient-drift,
+[data-motion='paused'] .butterfly-wings {
+  animation-play-state: paused !important;
+}
+
+[data-motion='paused'] .skill-art-hover,
+[data-motion='paused'] .skill-art-hover:hover,
+[data-motion='paused'] .skill-art-hover:focus-within {
+  transform: none !important;
+  transition: none !important;
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, 10px, 0) rotate(6deg);
+  }
+}
+
+@keyframes butterflyFlutter {
+  0%,
+  100% {
+    transform: scaleX(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scaleX(0.42) translate3d(0, -3px, 0);
+  }
+}
+
+.ambient-drift {
+  animation: ambientDrift 11s ease-in-out infinite;
+}
+
+.butterfly-wings {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: butterflyFlutter 0.75s ease-in-out infinite;
+}

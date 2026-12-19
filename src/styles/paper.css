@@ -1,0 +1,151 @@
+/* Paper grain, soft vignette, editorial typography baseline, and torn-edge surfaces */
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 0.25vw + 1rem, 1.125rem); /* 17px–18px */
+    line-height: 1.6;
+    margin: 0;
+    transition: background-color 600ms ease, color 600ms ease, border-color 600ms ease;
+  }
+}
+
+/* Editorial prose measure */
+.editorial-measure {
+  max-width: 70ch;
+}
+
+/* Subtle SVG feTurbulence newsprint grain overlay (no external images) */
+.paper-surface {
+  position: relative;
+  background-color: var(--color-paper);
+  color: var(--color-ink-primary);
+  isolation: isolate;
+}
+
+.paper-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--color-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Soft edge vignette */
+.paper-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 72px var(--color-vignette);
+}
+
+.paper-surface > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Slightly irregular broadsheet sheet frame */
+.paper-sheet {
+  position: relative;
+  background-color: var(--color-paper-card);
+  border: 1px solid var(--color-rule);
+  box-shadow:
+    0 1px 2px var(--color-shadow),
+    0 10px 28px -12px var(--color-shadow);
+  clip-path: polygon(
+    0.2% 0.3%,
+    24% 0%,
+    52% 0.25%,
+    78% 0.05%,
+    99.8% 0.35%,
+    100% 34%,
+    99.75% 68%,
+    99.9% 99.7%,
+    74% 100%,
+    48% 99.75%,
+    21% 99.95%,
+    0.15% 99.7%,
+    0% 62%,
+    0.25% 28%
+  );
+}
+
+/* Torn-edge clipping silhouette */
+.clipping-torn {
+  clip-path: polygon(
+    0% 1.2%,
+    4% 0%,
+    9% 1%,
+    15% 0.2%,
+    21% 1.1%,
+    28% 0.1%,
+    35% 1%,
+    43% 0%,
+    51% 0.9%,
+    59% 0.1%,
+    67% 1.1%,
+    75% 0.2%,
+    83% 1%,
+    91% 0%,
+    96% 1.1%,
+    100% 0.3%,
+    99.5% 98.8%,
+    94% 100%,
+    87% 98.9%,
+    79% 99.9%,
+    71% 98.8%,
+    63% 100%,
+    54% 99%,
+    45% 99.9%,
+    36% 98.9%,
+    27% 100%,
+    18% 98.9%,
+    10% 99.8%,
+    4% 98.9%,
+    0.4% 99.7%
+  );
+}
+
+/* Multi-column newspaper flow (desktop only; single column on mobile) */
+.newspaper-columns {
+  column-count: 1;
+}
+
+@media (min-width: 768px) {
+  .newspaper-columns {
+    column-count: 2;
+    column-gap: 2.25rem;
+    column-rule: 1px solid var(--color-rule);
+  }
+
+  .newspaper-columns-3 {
+    column-count: 3;
+  }
+}
+
+.newspaper-columns > *,
+.newspaper-column-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.newspaper-column-span {
+  column-span: all;
+}
+
+/* Accessible focus ring shared across interactive primitives */
+.focus-ink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}

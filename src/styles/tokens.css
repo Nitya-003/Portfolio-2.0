@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'Playfair Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 108%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Lora Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 103%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Source Sans Fallback';
+  src: local('Segoe UI'), local('Arial'), local('Helvetica Neue');
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root,
+[data-theme='day'],
+[data-theme='paper'] {
+  /* Day "Paper" Theme Palette */
+  --color-ivory: #fbf6ea;
+  --color-cream: #f3ead3;
+  --color-beige: #e6d8bc;
+  --color-sage: #9db09a;
+  --color-deep-sage: #5f7b5e;
+  --color-dusty-rose: #d9a5a6;
+  --color-olive: #6b6b3f;
+  --color-brown: #7a5a3c;
+  --color-ink: #1f1d1a;
+  --color-soft-ink: #4a443c;
+
+  /* Semantic Surface & Ink Mappings */
+  --color-paper: var(--color-ivory);
+  --color-paper-alt: var(--color-cream);
+  --color-paper-card: #fcf8ef;
+  --color-paper-tint: var(--color-beige);
+  --color-ink-primary: var(--color-ink);
+  --color-ink-muted: var(--color-soft-ink);
+  --color-accent: var(--color-deep-sage);
+  --color-accent-soft: var(--color-sage);
+  --color-accent-sage-ink: #445b43;
+  --color-accent-warm: var(--color-brown);
+  --color-accent-rose: var(--color-dusty-rose);
+  --color-accent-rose-ink: #7d4446;
+  --color-accent-olive: var(--color-olive);
+  --color-rule: #cfc1a5;
+  --color-rule-strong: #3b352e;
+  --color-focus: #5f7b5e;
+  --color-shadow: rgba(31, 29, 26, 0.12);
+  --color-vignette: rgba(122, 90, 60, 0.12);
+  --color-grain-opacity: 0.045;
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Playfair Fallback', Georgia, serif;
+  --font-serif: 'Lora', 'Lora Fallback', Georgia, serif;
+  --font-sans: 'Source Sans 3', 'Source Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+[data-theme='evening'],
+[data-theme='press-room'] {
+  /* Night "Press-Room" Theme Palette */
+  --color-charcoal: #1b1a18;
+  --color-warm-grey: #2a2824;
+  --color-aged-paper: #e9dfc8;
+  --color-lamp-gold: #e8c36a;
+  --color-night-sage: #7e9a7c;
+  --color-rose-glow: #c98c8e;
+
+  /* Semantic Surface & Ink Mappings (WCAG AA checked) */
+  --color-paper: var(--color-charcoal);
+  --color-paper-alt: var(--color-warm-grey);
+  --color-paper-card: #24221f;
+  --color-paper-tint: #33302b;
+  --color-ink: var(--color-aged-paper);
+  --color-soft-ink: #c2b69c;
+  --color-ink-primary: var(--color-aged-paper);
+  --color-ink-muted: #c2b69c;
+  --color-accent: var(--color-night-sage);
+  --color-accent-soft: #4e634c;
+  --color-accent-sage-ink: #9db89b;
+  --color-accent-warm: var(--color-lamp-gold);
+  --color-accent-rose: var(--color-rose-glow);
+  --color-accent-rose-ink: #dca4a6;
+  --color-accent-olive: #a5a56f;
+  --color-rule: #454139;
+  --color-rule-strong: #b9ae95;
+  --color-focus: var(--color-lamp-gold);
+  --color-shadow: rgba(0, 0, 0, 0.45);
+  --color-vignette: rgba(0, 0, 0, 0.35);
+  --color-grain-opacity: 0.055;
+}

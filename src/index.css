@@ -1,0 +1,8 @@
+@import './styles/tokens.css';
+@import './styles/paper.css';
+@import './styles/print.css';
+@import './styles/animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
